@@ -150,3 +150,22 @@ else:
             except Exception:
                 return False
             return True
+
+
+try:
+    from cx_Oracle import Connection as cx_oracle_conn
+except ImportError:
+    pass
+else:
+    @validator(cx_oracle_conn)
+    class OracleConnectionValidator(ConnectionValidator):
+
+        def validate(self, conn):
+            try:
+                cursor = conn.cursor()
+                cursor.execute("SELECT 1 FROM DUAL")
+                cursor.fetchone()
+                cursor.close()
+            except Exception:
+                return False
+            return True
